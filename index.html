@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta Digital de Presentación - AUROPLAST</title>
+    
+    <!-- Tailwind CSS para diseño fluido y responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome para iconos vectoriales nítidos y de alta resolución -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts para tipografías modernas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #d7e8ff; /* Fondo general de la página */
+            -webkit-tap-highlight-color: transparent; /* Elimina el recuadro gris al tocar en móviles */
+        }
+
+        /* --- UNIFICACIÓN DE BOTONES SUPERIORES EN AMARILLO #f4d400 --- */
+        #installButton, #callButtonTop {
+            background-color: #f4d400 !important; /* Amarillo Auroplast */
+            color: #000000 !important; /* Icono negro para contraste perfecto */
+            box-shadow: 0 4px 10px rgba(244, 212, 0, 0.4) !important;
+            transition: all 0.2s ease-in-out;
+        }
+
+        #installButton:hover, #callButtonTop:hover {
+            transform: scale(1.1) !important;
+            background-color: #dcb300 !important; /* Un tono de amarillo más oscuro al interactuar */
+        }
+
+        #installButton:active, #callButtonTop:active {
+            transform: scale(0.95) !important;
+        }
+
+        /* --- REDISEÑO DEL BOTÓN GUARDAR CONTACTO (MÁXIMA PRIORIDAD) --- */
+        #saveContactButton {
+            background-color: #d40000 !important; /* Rojo solicitado */
+            color: #ffffff !important; /* Texto en blanco */
+            box-shadow: 0 4px 12px rgba(212, 0, 0, 0.45) !important;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #saveContactButton:hover {
+            transform: scale(1.03) !important;
+            background-color: #b00000 !important; /* Rojo más oscuro en interacción */
+            box-shadow: 0 10px 18px -3px rgba(212, 0, 0, 0.55), 0 4px 6px -2px rgba(212, 0, 0, 0.3) !important;
+        }
+
+        #saveContactButton:active {
+            transform: scale(0.97) !important;
+        }
+
+        /* Estilo base de los botones de acción principal */
+        .btn-auroplast {
+            background-color: #003680; /* Azul Auroplast */
+            color: #ffffff;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px -1px rgba(0, 54, 128, 0.3), 0 2px 4px -1px rgba(0, 54, 128, 0.15);
+        }
+
+        /* Efecto de expansión al pasar el mouse o tocar */
+        .btn-auroplast:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 15px -3px rgba(0, 54, 128, 0.4), 0 4px 6px -2px rgba(0, 54, 128, 0.2);
+        }
+
+        .btn-auroplast:active {
+            transform: scale(0.97);
+        }
+
+        /* Contenedor circular del icono */
+        .icon-container {
+            background-color: #f4d400; /* Amarillo solicitado */
+            box-shadow: inset 0 1px 2px rgba(255,255,255,0.4);
+        }
+
+        /* Icono vectorial dentro del círculo */
+        .icon-vector {
+            color: #000000; /* Negro para máximo contraste */
+        }
+
+        /* --- Animaciones especiales de Pulso y Brillo --- */
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(244, 212, 0, 0.6); }
+            70% { box-shadow: 0 0 0 10px rgba(244, 212, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(244, 212, 0, 0); }
+        }
+
+        @keyframes shine-sweep {
+            0% { left: -100%; }
+            50% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        .pulse-effect {
+            animation: pulse-ring 2s infinite;
+        }
+
+        .shine-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shine-effect::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: shine-sweep 3s infinite;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 sm:p-6">
+
+    <!-- Contenedor principal de la tarjeta -->
+    <div class="w-full max-w-md mx-auto bg-[#D7E8ff] rounded-3xl shadow-2xl overflow-hidden relative pb-8 border border-blue-200/40">
+        
+        <!-- Icono Izquierdo: Instalar Tarjeta -->
+        <a href="#" id="installButton" title="Instalar Tarjeta" class="absolute top-4 left-4 z-30 w-11 h-11 rounded-full flex items-center justify-center shadow-lg focus:outline-none focus:ring-2 focus:ring-[#003680]">
+            <i class="fas fa-mobile-screen-button text-xl"></i>
+        </a>
+
+        <!-- Icono Derecho: Llamar Directo (Línea Principal Lázaro Castro) -->
+        <a href="tel:+573194027437" id="callButtonTop" title="Llamar" class="absolute top-4 right-4 z-30 w-11 h-11 rounded-full flex items-center justify-center shadow-lg focus:outline-none focus:ring-2 focus:ring-[#003680]">
+            <i class="fas fa-phone-alt text-xl"></i>
+        </a>
+
+        <!-- Cabezote con Teja (Con fallback visual si falla la carga) -->
+        <div class="relative w-full overflow-hidden bg-[#D7E8ff] min-h-[140px] flex items-center justify-center">
+            <img src="https://i.postimg.cc/sDv6kyV5/cabezote-con-teja.png" 
+                 alt="Cabezote con teja" 
+                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1635424710928-0544e8512eae?q=80&w=600&auto=format&fit=crop'; this.className='w-full h-40 object-cover';"
+                 class="w-full h-auto block object-contain transition-all duration-300">
+        </div>
+
+        <!-- Logotipo de la Empresa (Con fallback de texto elegante) -->
+        <div class="flex justify-center mt-6 px-4">
+            <div id="logoContainer" class="w-[70%] flex justify-center">
+                <img src="https://i.postimg.cc/tJ8btJ4M/LOGO-AUROPLAST-2.png" 
+                     alt="Logo AUROPLAST" 
+                     onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';"
+                     class="w-full h-auto object-contain">
+                <div id="logoFallback" class="hidden text-center">
+                    <span class="text-3xl font-extrabold text-[#003680] tracking-wider">AUROPLAST</span>
+                    <div class="h-1 bg-[#f4d400] w-20 mx-auto mt-1 rounded"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Textos y Eslogan -->
+        <div class="text-center px-4 mt-6 space-y-3">
+            <h1 class="font-bold text-base sm:text-lg md:text-xl text-[#003680] leading-snug w-full whitespace-nowrap" style="font-family: Arial, sans-serif;">
+                El tiempo aprueba nuestra calidad
+            </h1>
+            <p class="font-bold text-red-600 text-lg uppercase tracking-wide">
+                Distribuidor de Productos SUPERPLAST
+            </p>
+            <!-- Frase en Arial, Cursiva, Color Negro, dividida a dos líneas, GRANDE y en NEGRITA -->
+            <p class="text-sm sm:text-base md:text-lg font-bold leading-relaxed text-black" style="font-family: Arial, sans-serif; font-style: italic;">
+                Si el impacto es una posibilidad,<br>el policarbonato macizo es la solución.
+            </p>
+            <p class="text-[10px] tracking-widest text-gray-600 font-bold uppercase animate-pulse">
+                TOCA LOS BOTONES PARA NAVEGAR O INTERACTUAR
+            </p>
+        </div>
+
+        <!-- Listado de Botones de Interacción -->
+        <div class="px-6 mt-8 space-y-4">
+            <!-- Guardar Contacto (BOTÓN PRINCIPAL EN ROJO #d40000 Y TEXTO BLANCO) -->
+            <a href="#" id="saveContactButton" class="relative flex items-center h-14 rounded-full group">
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full flex items-center justify-center icon-container">
+                    <i class="fas fa-address-card text-2xl icon-vector"></i>
+                </div>
+                <span class="w-full pl-16 pr-4 text-center font-bold uppercase tracking-wider text-sm text-white">Guardar Contacto</span>
+            </a>
+
+            <!-- WhatsApp Directo (Vinculado a Lázaro Castro: 3194027437) -->
+            <a href="https://wa.me/573194027437?text=Hola%20Auroplast,%20me%20gustar%C3%ADa%20obtener%20informaci%C3%B3n%20sobre%20sus%20productos." target="_blank" class="btn-auroplast relative flex items-center h-14 rounded-full group pulse-effect shine-effect">
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full flex items-center justify-center icon-container">
+                    <i class="fab fa-whatsapp text-3xl icon-vector"></i>
+                </div>
+                <span class="w-full pl-16 pr-4 text-center font-bold uppercase tracking-wider text-sm text-white">Escríbenos al WhatsApp</span>
+            </a>
+
+            <!-- Llamar ahora (Asesor Lázaro Castro: 3194027437) con textos más grandes y amarillos -->
+            <a href="tel:+573194027437" class="btn-auroplast relative flex items-center h-16 rounded-full group pulse-effect shine-effect">
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full flex items-center justify-center icon-container">
+                    <i class="fas fa-phone text-2xl icon-vector"></i>
+                </div>
+                <div class="w-full pl-16 pr-4 flex flex-col justify-center items-center text-center leading-tight">
+                    <span class="font-bold uppercase tracking-wider text-sm">Llamar Ahora</span>
+                    <span class="text-[12.5px] font-semibold text-[#f4d400] tracking-wide mt-0.5">Asesor Comercial Lázaro Castro</span>
+                </div>
+            </a>
+
+            <!-- Llamar ahora (Asesora Aurora Castro: 3114498273 - INTACTO) con textos más grandes y amarillos -->
+            <a href="tel:+573114498273" class="btn-auroplast relative flex items-center h-16 rounded-full group pulse-effect shine-effect">
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full flex items-center justify-center icon-container">
+                    <i class="fas fa-phone text-2xl icon-vector"></i>
+                </div>
+                <div class="w-full pl-16 pr-4 flex flex-col justify-center items-center text-center leading-tight">
+                    <span class="font-bold uppercase tracking-wider text-sm">Llamar Ahora</span>
+                    <span class="text-[12.5px] font-semibold text-[#f4d400] tracking-wide mt-0.5">Asesor comercial: Aurora Castro</span>
+                </div>
+            </a>
+
+            <!-- Galería de Productos -->
+            <a href="#" id="galleryButton" class="btn-auroplast relative flex items-center h-14 rounded-full group">
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full flex items-center justify-center icon-container">
+                    <i class="fas fa-images text-2xl icon-vector"></i>
+                </div>
+                <span class="w-full pl-16 pr-4 text-center font-semibold uppercase tracking-wider text-sm">Galería de Productos</span>
+            </a>
+
+            <!-- Cotización -->
+            <a href="#" id="quoteButton" class="btn-auroplast relative flex items-center h-14 rounded-full group">
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full flex items-center justify-center icon-container">
+                    <i class="fas fa-calculator text-2xl icon-vector"></i>
+                </div>
+                <span class="w-full pl-16 pr-4 text-center font-semibold uppercase tracking-wider text-sm">Solicitar Cotización</span>
+            </a>
+
+            <!-- Transporte -->
+            <a href="#" id="transportButton" class="btn-auroplast relative flex items-center h-14 rounded-full group">
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full flex items-center justify-center icon-container">
+                    <i class="fas fa-truck text-2xl icon-vector"></i>
+                </div>
+                <span class="w-full pl-16 pr-4 text-center font-semibold uppercase tracking-wider text-sm">Servicio de Transporte</span>
+            </a>
+
+            <!-- Horarios -->
+            <a href="#" id="scheduleButton" class="btn-auroplast relative flex items-center h-14 rounded-full group">
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full flex items-center justify-center icon-container">
+                    <i class="fas fa-clock text-2xl icon-vector"></i>
+                </div>
+                <span class="w-full pl-16 pr-4 text-center font-semibold uppercase tracking-wider text-sm">Horario de Atención</span>
+            </a>
+
+            <!-- Compartir con Código QR / Compartir Nivel de Sistema -->
+            <a href="#" id="qrButton" class="btn-auroplast relative flex items-center h-14 rounded-full group">
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 w-16 h-16 rounded-full flex items-center justify-center icon-container">
+                    <i class="fas fa-share-nodes text-2xl icon-vector"></i>
+                </div>
+                <span class="w-full pl-16 pr-4 text-center font-semibold uppercase tracking-wider text-sm">Compartir Tarjeta</span>
+            </a>
+        </div>
+
+        <!-- Botón Ubicación -->
+        <div class="mt-8 px-6">
+            <div class="text-center mb-2">
+                <p class="text-xs font-bold text-[#003680] uppercase tracking-wide flex items-center justify-center gap-2">
+                    <i class="fas fa-map-location-dot text-base animate-bounce"></i>
+                    Haz clic en el mapa para abrir ubicación
+                </p>
+                <p class="text-[11px] text-gray-700 font-medium">Av. Calle 22 #96G-97 Local 1 Fontibón, Bogotá D.C.</p>
+            </div>
+            
+            <a href="https://www.google.com/maps/search/?api=1&query=Av.+Calle+22+%2396G-97+Fontib%C3%B3n,+Bogot%C3%A1" 
+               target="_blank" 
+               rel="noopener"
+               class="block rounded-2xl overflow-hidden border-2 border-[#003680] shadow-md hover:scale-[1.02] transition-transform duration-300">
+                <img src="https://i.postimg.cc/MTGWJPGn/Gemini-Generated-Image-o8el2co8el2co8el.png" 
+                     alt="Mapa de Ubicación Auroplast" 
+                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=600&auto=format&fit=crop';"
+                     class="w-full h-40 object-cover">
+            </a>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-blue-200/50 text-center">
+            <p class="text-[10px] text-gray-500 mt-2">&copy; 2026 AUROPLAST. Todos los derechos reservados.</p>
+        </div>
+    </div>
+
+    <!-- Modales (Mejorados con transiciones más fluidas y desenfoque de fondo) -->
+
+    <!-- Modal Compartir / QR -->
+    <div id="qrPopup" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden opacity-0 transition-all duration-300">
+        <div class="bg-white rounded-2xl p-6 text-center shadow-2xl relative max-w-xs w-full transform scale-95 transition-transform duration-300">
+            <button id="closeQrPopup" class="absolute top-2 right-2 text-white bg-red-600 rounded-full h-8 w-8 flex items-center justify-center text-lg hover:bg-red-700 transition-colors focus:outline-none">&times;</button>
+            <h3 class="text-lg font-bold mb-4 text-[#003680]">Escanea o Comparte</h3>
+            <div id="qrcode" class="flex justify-center p-2 bg-white border border-[#003680] rounded-xl shadow-inner mb-4"></div>
+            
+            <!-- Botón de copiar enlace integrado en el flujo de compartir -->
+            <button id="copyLinkBtn" class="w-full py-2 bg-[#003680] hover:bg-[#00224f] text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 mb-2 active:scale-95">
+                <i class="fas fa-copy"></i> Copiar Enlace de la Tarjeta
+            </button>
+            
+            <p class="text-xs text-gray-500 leading-relaxed">Apunta la cámara de tu teléfono para abrir esta tarjeta digital al instante o copia el enlace.</p>
+        </div>
+    </div>
+
+    <!-- Modal Galería (Con soporte de Swipe Táctil) -->
+    <div id="galleryPopup" class="fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden opacity-0 transition-all duration-300">
+        <div class="bg-white rounded-2xl p-4 text-center shadow-2xl relative max-w-sm w-full transform scale-95 transition-transform duration-300 flex flex-col">
+            <button id="closeGalleryPopup" class="absolute top-2 right-2 text-white bg-red-600 rounded-full h-8 w-8 flex items-center justify-center text-lg hover:bg-red-700 transition-colors z-20 focus:outline-none">&times;</button>
+            <div class="mb-2">
+                <h3 class="text-lg font-bold text-[#003680]">Galería de Productos</h3>
+                <p class="text-[11px] text-gray-500">Desliza la imagen para ver más catálogo</p>
+            </div>
+            <div class="relative w-full aspect-square bg-gray-50 rounded-xl overflow-hidden shadow-inner touch-pan-y">
+                <div id="carouselSlides" class="flex h-full transition-transform duration-500 ease-in-out"></div>
+                <button id="prevBtn" class="absolute top-1/2 left-2 -translate-y-1/2 bg-black/50 text-white rounded-full w-9 h-9 flex items-center justify-center hover:bg-black/70 transition"><i class="fas fa-chevron-left"></i></button>
+                <button id="nextBtn" class="absolute top-1/2 right-2 -translate-y-1/2 bg-black/50 text-white rounded-full w-9 h-9 flex items-center justify-center hover:bg-black/70 transition"><i class="fas fa-chevron-right"></i></button>
+                <div id="carouselIndicator" class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-black/60 text-white text-[11px] px-3 py-1 rounded-full">1 / 11</div>
+            </div>
+            <div class="mt-3">
+                <a href="https://wa.me/573194027437?text=Hola%20Auroplast,%20estoy%20viendo%20la%20galer%C3%ADa%20y%20quiero%20cotizar." target="_blank" class="inline-block w-full py-2.5 rounded-full bg-green-600 hover:bg-green-700 text-white text-xs font-bold uppercase tracking-wider transition-colors active:scale-95">
+                    <i class="fab fa-whatsapp mr-1"></i> Consultar Disponibilidad
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Cotización -->
+    <div id="quotePopup" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden opacity-0 transition-all duration-300">
+        <div class="bg-white rounded-2xl p-6 shadow-2xl relative max-w-sm w-full transform scale-95 transition-transform duration-300 max-h-[90vh] overflow-y-auto">
+            <button id="closeQuotePopup" class="absolute top-2 right-2 text-white bg-red-600 rounded-full h-8 w-8 flex items-center justify-center text-lg hover:bg-red-700 transition-colors focus:outline-none">&times;</button>
+            <div class="text-center mb-4">
+                <i class="fas fa-file-invoice-dollar text-3xl text-[#003680] mb-1"></i>
+                <h3 class="text-xl font-bold text-[#003680]">Cotización Rápida</h3>
+                <p class="text-xs text-gray-500">Ingresa tus requerimientos y te responderemos por WhatsApp</p>
+            </div>
+            <form id="quoteForm" class="space-y-3.5 text-left">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">¿Qué tipo de teja buscas?</label>
+                    <input type="text" id="tileType" placeholder="Ej. Teja de policarbonato, termoacústica..." class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:ring-1 focus:ring-[#003680] focus:outline-none" required>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">Cantidad de tejas</label>
+                    <input type="number" id="tileQty" placeholder="0" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:ring-1 focus:ring-[#003680] focus:outline-none" required>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">Cantidad de caballetes</label>
+                    <input type="number" id="caballeteQty" placeholder="0" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:ring-1 focus:ring-[#003680] focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">Cantidad de amarres y/o tornillos</label>
+                    <input type="number" id="amarreQty" placeholder="0" min="0" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:ring-1 focus:ring-[#003680] focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">Dirección de entrega</label>
+                    <input type="text" id="deliveryAddress" placeholder="Dirección completa y ciudad" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-xs focus:ring-1 focus:ring-[#003680] focus:outline-none" required>
+                </div>
+                <button type="button" id="submitQuoteBtn" class="w-full py-3 bg-green-600 hover:bg-green-700 text-white font-bold uppercase tracking-wider text-xs rounded-xl flex items-center justify-center gap-2 shadow transition-colors active:scale-95">
+                    <i class="fab fa-whatsapp text-lg"></i> Solicitar por WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Transporte -->
+    <div id="transportPopup" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden opacity-0 transition-all duration-300">
+        <div class="bg-white rounded-2xl p-6 shadow-2xl relative max-w-xs w-full transform scale-95 transition-transform duration-300 text-center">
+            <button id="closeTransportPopup" class="absolute top-2 right-2 text-white bg-red-600 rounded-full h-8 w-8 flex items-center justify-center text-lg hover:bg-red-700 transition-colors focus:outline-none">&times;</button>
+            <div class="mb-4">
+                <i class="fas fa-truck-ramp-box text-5xl text-[#003680] mb-2 animate-bounce"></i>
+                <h3 class="text-xl font-bold text-[#003680] mb-2">Servicio de Despacho</h3>
+            </div>
+            <p class="text-sm text-gray-600 font-semibold mb-4 leading-relaxed bg-blue-50 p-4 rounded-xl border border-blue-200">
+                "Llevamos y entregamos su material en obra."
+            </p>
+            <p class="text-xs text-gray-400">Garantizamos que su pedido llegue seguro, completo y a tiempo directamente a su construcción.</p>
+        </div>
+    </div>
+
+    <!-- Modal Horarios -->
+    <div id="schedulePopup" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden opacity-0 transition-all duration-300">
+        <div class="bg-white rounded-2xl p-6 shadow-2xl relative max-w-xs w-full transform scale-95 transition-transform duration-300">
+            <button id="closeSchedulePopup" class="absolute top-2 right-2 text-white bg-red-600 rounded-full h-8 w-8 flex items-center justify-center text-lg hover:bg-red-700 transition-colors focus:outline-none">&times;</button>
+            <div class="text-center mb-4">
+                <i class="fas fa-calendar-days text-4xl text-[#003680] mb-2"></i>
+                <h3 class="text-xl font-bold text-[#003680]">Nuestros Horarios</h3>
+                <p class="text-xs text-gray-500">Horario de Servicio al Cliente</p>
+            </div>
+            <div class="text-sm text-gray-700 space-y-3">
+                <div class="flex justify-between border-b pb-2">
+                    <span class="font-semibold text-[#003680]">Lunes a Viernes</span>
+                    <span class="font-medium text-gray-600">8:30 a.m. a 5:00 p.m.</span>
+                </div>
+                <div class="flex justify-between border-b pb-2">
+                    <span class="font-semibold text-[#003680]">Sábados</span>
+                    <span class="font-medium text-gray-600">8:30 a.m. a 2:00 p.m.</span>
+                </div>
+                <div class="flex justify-between text-red-600 font-semibold">
+                    <span>Domingos y Festivos</span>
+                    <span>Cerrado</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Instalar Tarjeta -->
+    <div id="installPopup" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden opacity-0 transition-all duration-300">
+        <div class="bg-white rounded-2xl p-6 shadow-2xl relative max-w-sm w-full transform scale-95 transition-transform duration-300">
+            <button id="closeInstallPopup" class="absolute top-2 right-2 text-white bg-red-600 rounded-full h-8 w-8 flex items-center justify-center text-lg hover:bg-red-700 transition-colors focus:outline-none">&times;</button>
+            <div class="text-center mb-4">
+                <h3 class="text-lg font-bold text-[#003680]">Instalar en tu Pantalla</h3>
+                <p class="text-xs text-gray-500">Guarda esta tarjeta digital como una Aplicación Directa.</p>
+            </div>
+            <div class="flex border-b mb-4">
+                <button id="iosTab" class="flex-1 p-2 font-semibold border-b-2 border-[#003680] text-[#003680] flex items-center justify-center gap-2 text-xs transition-colors">
+                    <i class="fab fa-apple text-sm"></i> iOS (iPhone)
+                </button>
+                <button id="androidTab" class="flex-1 p-2 font-semibold border-b-2 border-transparent text-gray-400 hover:text-gray-600 flex items-center justify-center gap-2 text-xs transition-colors">
+                    <i class="fab fa-android text-sm"></i> Android
+                </button>
+            </div>
+            <div id="iosInstructions" class="text-left text-xs text-gray-700 space-y-3">
+                <ol class="list-decimal list-inside space-y-2">
+                    <li>Abre esta tarjeta en el navegador <strong>Safari</strong> de tu iPhone.</li>
+                    <li>Toca el botón de <strong>Compartir</strong> <i class="fas fa-share-square text-[#003680]"></i> en el menú inferior.</li>
+                    <li>Desliza hacia abajo y pulsa en <strong>"Añadir a pantalla de inicio"</strong> <i class="fas fa-plus-square text-[#003680]"></i>.</li>
+                    <li>Confirma haciendo clic en <strong>Añadir</strong> en la esquina superior derecha.</li>
+                </ol>
+            </div>
+            <div id="androidInstructions" class="text-left text-xs text-gray-700 space-y-3 hidden">
+                <ol class="list-decimal list-inside space-y-2">
+                    <li>Abre esta tarjeta en el navegador <strong>Google Chrome</strong>.</li>
+                    <li>Toca los <strong>tres puntos</strong> <i class="fas fa-ellipsis-v text-[#003680]"></i> ubicados arriba a la derecha.</li>
+                    <li>Selecciona la opción <strong>"Instalar aplicación"</strong> o <strong>"Añadir a pantalla de inicio"</strong>.</li>
+                    <li>Presiona <strong>"Añadir"</strong> para confirmar la acción.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación emergente temporal -->
+    <div id="toastMessage" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#003680] text-white px-6 py-3 rounded-full text-xs font-bold shadow-2xl z-[100] transition-all duration-300 opacity-0 pointer-events-none scale-90">
+        ¡Acción realizada con éxito!
+    </div>
+
+    <script>
+        // --- SISTEMA DE MANEJO DE MODALES ---
+        const setupModal = (triggerId, popupId, closeId) => {
+            const trigger = document.getElementById(triggerId);
+            const popup = document.getElementById(popupId);
+            const close = document.getElementById(closeId);
+            const container = popup.querySelector('div');
+
+            const openModal = () => {
+                popup.classList.remove('hidden');
+                setTimeout(() => {
+                    popup.classList.add('opacity-100');
+                    container.classList.remove('scale-95');
+                    container.classList.add('scale-100');
+                }, 10);
+            };
+
+            const closeModal = () => {
+                popup.classList.remove('opacity-100');
+                container.classList.remove('scale-100');
+                container.classList.add('scale-95');
+                setTimeout(() => {
+                    popup.classList.add('hidden');
+                }, 300);
+            };
+
+            if (trigger) trigger.addEventListener('click', (e) => { e.preventDefault(); openModal(); });
+            if (close) close.addEventListener('click', closeModal);
+            popup.addEventListener('click', (e) => { if (e.target === popup) closeModal(); });
+        };
+
+        // Inicializar todos los modales
+        setupModal('qrButton', 'qrPopup', 'closeQrPopup');
+        setupModal('galleryButton', 'galleryPopup', 'closeGalleryPopup');
+        setupModal('quoteButton', 'quotePopup', 'closeQuotePopup');
+        setupModal('transportButton', 'transportPopup', 'closeTransportPopup');
+        setupModal('scheduleButton', 'schedulePopup', 'closeSchedulePopup');
+        setupModal('installButton', 'installPopup', 'closeInstallPopup');
+
+        // --- SISTEMA DE NOTIFICACIONES TOAST ---
+        const showToast = (message) => {
+            const toast = document.getElementById('toastMessage');
+            toast.innerText = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'scale-90');
+            toast.classList.add('opacity-100', 'scale-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'scale-100');
+                toast.classList.add('opacity-0', 'pointer-events-none', 'scale-90');
+            }, 3000);
+        };
+
+        // --- CÓDIGO QR AUTOMÁTICO ---
+        const pageUrl = window.location.href;
+        const qrcodeContainer = document.getElementById('qrcode');
+        const qrImage = document.createElement('img');
+        qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(pageUrl)}&bgcolor=ffffff&color=003680&qzone=1`;
+        qrImage.alt = 'Código QR Auroplast';
+        qrImage.className = 'rounded-lg w-48 h-48 mx-auto';
+        qrcodeContainer.appendChild(qrImage);
+
+        // --- COMPARTIR DE SISTEMA NATIVO ---
+        const qrButton = document.getElementById('qrButton');
+        qrButton.addEventListener('click', async (e) => {
+            if (navigator.share) {
+                e.preventDefault();
+                e.stopPropagation();
+                try {
+                    await navigator.share({
+                        title: 'AUROPLAST - Tarjeta Digital',
+                        text: 'El tiempo aprueba nuestra calidad. Distribuidor de Productos SUPERPLAST.',
+                        url: pageUrl
+                    });
+                } catch (err) {
+                    console.log("Compartir cancelado o no disponible, abriendo código QR tradicional.");
+                }
+            }
+        });
+
+        // --- BOTÓN COPIAR ENLACE ---
+        const copyBtn = document.getElementById('copyLinkBtn');
+        copyBtn.addEventListener('click', () => {
+            const tempInput = document.createElement('input');
+            tempInput.value = pageUrl;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('¡Enlace de la tarjeta copiado al portapapeles!');
+        });
+
+        // --- TABS DEL MODAL INSTALAR ---
+        const iosTab = document.getElementById('iosTab');
+        const androidTab = document.getElementById('androidTab');
+        const iosInstructions = document.getElementById('iosInstructions');
+        const androidInstructions = document.getElementById('androidInstructions');
+
+        iosTab.addEventListener('click', () => {
+            iosInstructions.classList.remove('hidden');
+            androidInstructions.classList.add('hidden');
+            iosTab.className = 'flex-1 p-2 font-semibold border-b-2 border-[#003680] text-[#003680] flex items-center justify-center gap-2 text-xs transition-colors';
+            androidTab.className = 'flex-1 p-2 font-semibold border-b-2 border-transparent text-gray-400 hover:text-gray-600 flex items-center justify-center gap-2 text-xs transition-colors';
+        });
+
+        androidTab.addEventListener('click', () => {
+            androidInstructions.classList.remove('hidden');
+            iosInstructions.classList.add('hidden');
+            androidTab.className = 'flex-1 p-2 font-semibold border-b-2 border-[#003680] text-[#003680] flex items-center justify-center gap-2 text-xs transition-colors';
+            iosTab.className = 'flex-1 p-2 font-semibold border-b-2 border-transparent text-gray-400 hover:text-gray-600 flex items-center justify-center gap-2 text-xs transition-colors';
+        });
+
+        // --- GENERACIÓN DE BLOB VCARD SEGURO ---
+        const vCardData = `BEGIN:VCARD
+VERSION:3.0
+FN:AUROPLAST
+ORG:AUROPLAST S.A.S
+TITLE:Distribuidor Autorizado SUPERPLAST
+TEL;TYPE=WORK,VOICE:+573194027437
+ADR;TYPE=WORK,POSTAL:;;Av. Calle 22 #96G-97 Local 1 Fontibón;Bogotá D.C.;;;Colombia
+NOTE:El tiempo aprueba nuestra calidad. Especialistas en tejas termoacústicas y de policarbonato.
+URL:${pageUrl}
+END:VCARD`;
+
+        const contactBlob = new Blob([vCardData], { type: 'text/vcard;charset=utf-8;' });
+        const contactUrl = URL.createObjectURL(contactBlob);
+        const saveContactButton = document.getElementById('saveContactButton');
+        saveContactButton.href = contactUrl;
+        saveContactButton.setAttribute('download', 'Auroplast_Contacto.vcf');
+
+        // --- STREAMING_CHUNK: Inicializando la lógica del carrusel con soporte Swipe táctil... ---
+        const galleryImages = [
+            'https://i.postimg.cc/YSVMFF62/AUROPLAST-accesorios-(-11).png',
+            'https://i.postimg.cc/rs6YNs7V/1.jpg',
+            'https://i.postimg.cc/dVWHS4gz/2.jpg',
+            'https://i.postimg.cc/mkG8FqFk/3.jpg',
+            'https://i.postimg.cc/MKq96CSg/4.jpg',
+            'https://i.postimg.cc/YCS8gQjs/5.jpg',
+            'https://i.postimg.cc/vTMtmVpv/6.jpg',
+            'https://i.postimg.cc/Kv0DZ4Qb/7.jpg',
+            'https://i.postimg.cc/R0H7Qdmq/8.jpg',
+            'https://i.postimg.cc/Zn2Yc843/Digno(15).png'
+        ];
+
+        const carouselSlides = document.getElementById('carouselSlides');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const carouselIndicator = document.getElementById('carouselIndicator');
+        let currentSlideIndex = 0;
+
+        const initCarousel = () => {
+            let htmlContent = '';
+            galleryImages.forEach((imgUrl, index) => {
+                htmlContent += `
+                    <div class="w-full flex-shrink-0 h-full flex items-center justify-center p-1">
+                        <img src="${imgUrl}" 
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=600&auto=format&fit=crop';"
+                             class="w-full h-full object-cover rounded-lg" 
+                             alt="Producto ${index + 1}">
+                    </div>
+                `;
+            });
+            // Slide final de accesorios
+            htmlContent += `
+                <div class="w-full flex-shrink-0 h-full flex items-center justify-center p-3">
+                    <div class="w-full h-full bg-[#003680] text-white rounded-lg flex flex-col items-center justify-center p-6 text-center space-y-4">
+                        <i class="fas fa-screwdriver-wrench text-5xl text-[#f4d400]"></i>
+                        <h4 class="text-xl font-bold tracking-wider uppercase">Accesorios Adicionales</h4>
+                        <p class="text-sm text-gray-100 font-medium leading-relaxed">
+                            También vendemos:<br>
+                            <span class="text-[#f4d400] font-bold text-base">Caballetes, tornillos, amarres y conectores.</span>
+                        </p>
+                    </div>
+                </div>
+            `;
+            carouselSlides.innerHTML = htmlContent;
+            updateCarouselPosition();
+        };
+
+        const updateCarouselPosition = () => {
+            carouselSlides.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+            carouselIndicator.innerText = `${currentSlideIndex + 1} / ${galleryImages.length + 1}`;
+        };
+
+        const nextSlide = () => {
+            if (currentSlideIndex < galleryImages.length) {
+                currentSlideIndex++;
+            } else {
+                currentSlideIndex = 0;
+            }
+            updateCarouselPosition();
+        };
+
+        const prevSlide = () => {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+            } else {
+                currentSlideIndex = galleryImages.length;
+            }
+            updateCarouselPosition();
+        };
+
+        nextBtn.addEventListener('click', (e) => { e.stopPropagation(); nextSlide(); });
+        prevBtn.addEventListener('click', (e) => { e.stopPropagation(); prevSlide(); });
+
+        // --- SISTEMA SWIPE DETECTOR PARA MÓVILES ---
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        carouselSlides.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        carouselSlides.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        const handleSwipe = () => {
+            const swipeThreshold = 50; // Umbral de píxeles para reconocer el gesto
+            if (touchStartX - touchEndX > swipeThreshold) {
+                nextSlide(); // Swipe izquierdo -> siguiente
+            } else if (touchEndX - touchStartX > swipeThreshold) {
+                prevSlide(); // Swipe derecho -> anterior
+            }
+        };
+
+        initCarousel();
+
+        // --- PROCESADOR DE FORMULARIO DE COTIZACIÓN (DIRIGIDO A LÁZARO CASTRO: 3194027437) ---
+        document.getElementById('submitQuoteBtn').addEventListener('click', () => {
+            const tileType = document.getElementById('tileType').value.trim();
+            const tileQty = document.getElementById('tileQty').value.trim();
+            const caballeteQty = document.getElementById('caballeteQty').value.trim() || '0';
+            const amarreQty = document.getElementById('amarreQty').value.trim() || '0';
+            const deliveryAddress = document.getElementById('deliveryAddress').value.trim();
+
+            if (!tileType || !tileQty || !deliveryAddress) {
+                showToast("Por favor, completa los campos obligatorios.");
+                return;
+            }
+
+            const message = `Hola Auroplast, me gustaría solicitar una cotización con los siguientes detalles:\n\n` +
+                            `• Tipo de teja: ${tileType}\n` +
+                            `• Cantidad de tejas: ${tileQty}\n` +
+                            `• Cantidad de caballetes: ${caballeteQty}\n` +
+                            `• Cantidad de amarres y/o tornillos: ${amarreQty}\n` +
+                            `• Dirección de entrega: ${deliveryAddress}`;
+
+            window.open(`https://wa.me/573194027437?text=${encodeURIComponent(message)}`, '_blank');
+        });
+    </script>
+</body>
+</html>
